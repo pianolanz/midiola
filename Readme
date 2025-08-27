@@ -1,1 +1,282 @@
-MIDIola MIDI player
+# MIDiola Player — Simple User Guide
+
+A friendly tour of every button, slider, menu and setting in **MIDiola**—so you can load a MIDI, pick an output, press Play, and fine-tune the view and sound in seconds.&#x20;
+
+---
+
+## What MIDiola does (quick overview)
+
+* Plays `.mid`, `.midi`, `.kar` files through a MIDI output device you choose.
+* Shows a **piano-roll** and an optional **keyboard** with live highlights.
+* Lets you adjust **tempo (BPM)**, **volume (CC7)**, **velocity %**, and **transpose** on the fly.
+* Detects the **live musical key** and shows it in the status area (with confidence).
+* Offers a **playlist**, a **folder browser**, a **compact view**, roll cosmetics (grid/ticks/rounded notes/texture), **split-line** presets (Ampico, Duo-Art/Themodist, Welte), and more.
+
+---
+
+## First run, defaults & persistence
+
+* Roll view defaults: **Texture = ON**, **Pitch Grid = OFF**, **Time Ticks = OFF**, **Rounded Notes = OFF** (you can turn them on), **Split line = Off**. These are remembered per user via settings.&#x20;
+* Visual scales: you can show the roll as **Piano (A0–C8)**, **Expanded Roll (100 notes)**, or **Full MIDI 0–127**.&#x20;
+* “Live Key uses Transposed Notes” is **ON by default** so the live key detector follows your transpose.&#x20;
+* Note color default is **White**; highlight color defaults to a muted **blue**—both can be changed and are saved.&#x20;
+
+---
+
+## The main toolbar (top)
+
+**Open File(s)…**
+Choose MIDI files to add (or drag-drop them into the window).&#x20;
+
+**Play / Pause / Stop / Rewind**
+Standard transport; **Home** also rewinds. “Pause” toggles pause/resume.&#x20;
+
+**Tempo (BPM)**
+
+* Horizontal slider (10–300).
+* Moving/pressing it sets a **user override** (it won’t fight incoming tempo events while overridden).
+* **Reset** cancels your override and resumes song tempo.
+* Status label shows the current BPM.&#x20;
+
+**Velocity %**
+
+* Scales note velocities (−50% to +80%).
+* Label shows the current offset (e.g., “+12 %”).
+* **Lock** checkbox is persisted (for users who want a stable velocity bias).&#x20;
+
+**Volume (CC7)**
+
+* Slider 0–127 sends CC7 to all channels.
+* If stopped, a new value is sent **immediately**; during playback it’s **debounced** to avoid floods.&#x20;
+
+**Key (±12)**
+
+* Transpose slider (−12..+12).
+* Updates the player and the roll; safely clears highlights if changed mid-song.&#x20;
+
+*(On startup, transport and sliders enable as soon as a song is loaded.)*&#x20;
+
+---
+
+## The roll-view settings row (under the timeline)
+
+**Speed**
+
+* Pixels/second scrolling speed (20–300). Persists.&#x20;
+
+**Zoom**
+
+* Vertical zoom of pitches (1–32). Persists.&#x20;
+
+**Note Width**
+
+* Horizontal fill ratio of notes (5–100%). Persists.&#x20;
+
+---
+
+## View menu (everything you can show/hide/tweak)
+
+**Show Rollview Settings**
+
+* Toggles the row with Speed / Zoom / Note Width.&#x20;
+
+**Show Background Texture**
+
+* Subtle paper-roll texture behind notes. Persists.&#x20;
+
+**Show Pitch Grid / Show Time Ticks**
+
+* Light pitch lanes and time tick marks. Persists. (Grid/ticks are drawn with compact, crisp lines.)
+
+**Use Rounded Notes**
+
+* Draws pill-shaped notes (slightly slower to render). Otherwise, square notes (faster batch draw).
+
+**Show Sustain “PED” Label**
+
+* If sustain is currently down, shows **PED** in the lower-left.
+
+**Roll Split Line**
+
+* “Off”, “Default (Middle C)”, **AMPICO**, **Duo-Art/Themodist**, **Welte**. Picks a horizontal reference line matched to roll families.&#x20;
+
+**Transpose Scope**
+
+* **All MIDI notes** (0–127), **Standard 88-key (A0–C8)**, or **Custom Range…** (enter min/max MIDI notes). The scope affects which notes are transposed/visible.
+
+**Note Color**
+
+* Quick choices (**Black**, **White**, **Dark Grey**) or **Custom** (picker). Persists.
+
+**Highlight Color**
+
+* Presets (Blue/Red/Green/Orange/Purple) or **Custom** via color picker; used for active (currently sounding) notes and keyboard highlights. Persists.&#x20;
+
+**Keyboard Position**
+
+* **Top**, **Bottom**, or **Hidden**.&#x20;
+
+**Keyboard Roll Scale**
+
+* **Piano (A0–C8)**, **Expanded Roll (100 notes)**, **Full MIDI 0–127**—for how many lanes the roll shows vertically.&#x20;
+
+**Live Key uses Transposed Notes**
+
+* When ON, the key detector treats transposed pitches as “played” so the shown key matches what you hear.&#x20;
+
+**Silence Padding…**
+
+* Opens a dialog to add **pre**/**post** seconds of silence (0.0–30.0s each). Useful for clean starts/ends.&#x20;
+
+**Autoplay on File Load**
+
+* When enabled, adding a file (open, drag-drop, or from browser) will start playback immediately.&#x20;
+
+**Compact View**
+
+* Switch to a small floating window with bigger controls and mirrored sliders (see below).&#x20;
+
+---
+
+## MIDI Output menu
+
+**Auto-Panic on Device Change**
+
+* When changing or refreshing ports, MIDiola best-effort sends **All Notes Off** to avoid stuck notes. (On by default.)&#x20;
+
+**Refresh MIDI Ports (F5)**
+
+* Re-scans devices and tries to preserve playback position/state.&#x20;
+
+**Device list (radio)**
+
+* Pick your output. MIDiola will attempt panic on the old port (if enabled), reopen the new one, and resume playback where possible. The chosen port is remembered.&#x20;
+
+If opening a port fails, you’ll see an error with a handy button to re-open the output menu.&#x20;
+
+---
+
+## Playlist & Folder Browser
+
+**Playlist**
+
+* Drag-drop to add files.
+* Right-click an item: **Play now**, **Queue next**, **Remove**, **Reveal in Explorer**.
+* Removing the current item either advances or stops appropriately.&#x20;
+
+**Folder Browser**
+
+* Browse to a folder, view subfolders, filter file names, **Add Selected** or **Add All**.
+* Options: **Recurse** subfolders, **Replace** current playlist on add.
+* Shows counts: “`X MIDI (Y showing)`” based on your filter.&#x20;
+
+**Autoplay on Add**
+
+* If “Autoplay on File Load” is enabled, double-click or Add will start playback immediately (Replace forces play-now).&#x20;
+
+---
+
+## Status area (what the texts mean)
+
+**Left side**
+
+* **▶ Playing / ❚❚ Paused / ■ Stopped / Ready** reflects transport state.
+* Live **Key** with confidence (e.g., “A major 82%”).&#x20;
+
+**Right side**
+
+* **SMPTE** (if a SMPTE timebase is detected), current **Port**, current **Transpose** (if non-zero), and a compact quote of the roll’s **meta text**; hover for full text.&#x20;
+
+**Meta Text window**
+
+* A separate dialog that lists all meta lines; supports **Copy**/**Select All** and preserves your scroll.&#x20;
+
+---
+
+## Compact View (small floating window)
+
+* **Bigger buttons** for Play/Pause/Stop/Prev/Next + time display.
+* **Two slider layouts**: Horizontal (default) or **Vertical** (toggle from the compact toolbar).
+* **Always on top** (optional) so you can keep it visible over other apps.
+* Click the **time** to switch between elapsed and remaining.
+* Sliders here mirror the main window (Tempo, Volume, Vel %, Transpose). Changes sync both ways.
+* Use the button to **return to full view**.&#x20;
+
+---
+
+## Piano roll & keyboard visuals (what you’re seeing)
+
+**Roll**
+
+* Smooth scrolling; time increases upward; each note is a vertical bar drawn with your chosen **Note Color** and **Highlight Color** for “active” notes.
+* **Rounded Notes** draws rounded rectangles; **Square Notes** is faster (batch rectangles).
+* A crisp **center line** helps orient the viewport; **PED** appears while sustain is down (if enabled).&#x20;
+
+**Keyboard**
+
+* Shows white/black keys; highlights active keys with the highlight color; marks extended keys outside A0–C8 with a subtle tint. Can be placed **Top/Bottom** or **Hidden**.&#x20;
+
+**Live Key detector**
+
+* Uses a decaying, duration-weighted histogram of recent notes; updates \~every 500 ms; switches only with enough confidence and stability. (That’s what the “82%” style number refers to.)&#x20;
+
+---
+
+## Transport behavior details
+
+* **Pause/Resume** toggles with the Pause button (or Space/P).&#x20;
+* **Stop** resets the time and clears highlights; **Rewind** jumps to start.&#x20;
+* On song **finish**, if you had a next track queued for auto-advance, it will start automatically.&#x20;
+* The **window title** shows the current file name and selected MIDI Out.&#x20;
+
+---
+
+## Keyboard shortcuts (built-in)
+
+**Playback**
+
+* **Space / P**: Play/Pause
+* **S**: Stop *(Compact View only)*
+* **R / Home**: Rewind
+* **N**: Next
+* **Esc**: Panic (All Notes Off)
+
+**Windows & Views**
+
+* **Ctrl+O**: Open File(s)
+* **Ctrl+P**: Toggle Playlist
+* **Ctrl+R**: Toggle Piano Roll
+* **Ctrl+K**: Toggle Keyboard
+* **Ctrl+S**: Toggle Rollview Settings
+* **Ctrl+I** or **M**: Show MIDI Text Info
+* **Ctrl+Shift+C**: Toggle Compact View
+
+**Performance**
+
+* **T**: Tempo +5 BPM
+* **V**: Velocity −5%
+* **] / \[**: Transpose +1 / −1
+
+**Devices**
+
+* **F5**: Refresh MIDI port list&#x20;
+
+---
+
+## Handy tips
+
+* **Nudge tempo/velocity** without touching the mouse using **T** (+5 BPM) and **V** (−5%). These nudge the real sliders and apply immediately (tempo sets a user override until you press **Reset**).&#x20;
+* If you change **Transpose** during playback, MIDiola safely clears/recaptures highlights to prevent “stuck” visuals.&#x20;
+* Use **Auto-Panic on Device Change** to avoid lingering notes when switching outputs.&#x20;
+
+---
+
+## Troubleshooting
+
+* **“No MIDI ports found”**: Install a virtual device (e.g., a synth) or connect your hardware, then **Refresh MIDI Ports (F5)**.&#x20;
+* **Port open error**: You’ll get a clear message and a button to reopen the output menu.&#x20;
+* **No sound**: Check the **Port** shown at the far right of the status area and your device’s volume.&#x20;
+
+---
+
+Copyright 2025, pianola.co.nz
